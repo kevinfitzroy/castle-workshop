@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/kit-data.js
+/workshop.js
+/gatehouse-print.zip
+/snap-kit/B01-*.3mf
+/previews/makerworld/发布文案.txt

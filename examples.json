@@ -1,0 +1,40 @@
+{
+  "gatehouse": {
+    "name": "双塔门庭",
+    "board": {"cols":3,"rows":2},
+    "cells": {
+      "A1": [{"S": "wall", "W": "window"}],
+      "B1": [{"S": "gate"}],
+      "C1": [{"S": "wall", "E": "window"}],
+      "A2": [
+        {"S": "gate", "E": "window", "N": "wall", "W": "wall", "cap": "floor"},
+        {"S": "window", "E": "window", "N": "wall", "W": "wall", "cap": "roof"}
+      ],
+      "B2": [{"N": "wall"}],
+      "C2": [{"S": "window", "E": "window", "N": "wall", "W": "wall", "cap": "roof"}]
+    }
+  },
+  "courtyard": {
+    "name": "城墙小院",
+    "board": {"cols":3,"rows":2},
+    "cells": {
+      "A1": [{"S": "window", "W": "wall"}],
+      "B1": [{"S": "gate"}],
+      "C1": [{"S": "window", "E": "wall"}],
+      "A2": [{"N": "wall", "W": "wall"}],
+      "B2": [{"N": "window"}],
+      "C2": [{"N": "wall", "E": "wall"}]
+    }
+  },
+  "guardWatch": {
+    "name": "城门换岗",
+    "board": {"cols":3,"rows":1},
+    "cells": {
+      "A1": [{"S":"wall","W":"window","N":"wall","S-top":"guard-sword"}],
+      "B1": [{"S":"guard-rider","N":"gate"}],
+      "C1": [{"S":"gate","E":"window","N":"wall","W":"wall","cap":"floor"},{"S":"guard-shield"}]
+    }
+  },
+  "snapCell": {"name": "单扣塔楼", "board":{"cols":1,"rows":1}, "cells": {"A1": [{"S": "frame", "E": "window", "N": "gate", "W": "wall", "cap": "roof"}]}},
+  "empty": {"name": "空白底板", "board":{"cols":3,"rows":2}, "cells": {}}
+}

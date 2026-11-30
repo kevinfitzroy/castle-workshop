@@ -1,0 +1,233 @@
+{
+  "revision": "3-rect020-p40",
+  "unit": "mm",
+  "legacyDesignRevisions": [
+    "2-wedge-p48",
+    "1-p48-g0.25"
+  ],
+  "fitUrl": "joint-trials/snap-rect-fit.3mf",
+  "layout": {
+    "pitch": 40,
+    "bed": [
+      256,
+      256
+    ],
+    "defaultBoard": {
+      "cols": 3,
+      "rows": 2
+    },
+    "edges": [
+      {
+        "id": "S",
+        "x": 0,
+        "y": -14.5,
+        "rz": 0
+      },
+      {
+        "id": "E",
+        "x": 14.5,
+        "y": 0,
+        "rz": 90
+      },
+      {
+        "id": "N",
+        "x": 0,
+        "y": 14.5,
+        "rz": 180
+      },
+      {
+        "id": "W",
+        "x": -14.5,
+        "y": 0,
+        "rz": 270
+      }
+    ],
+    "baseTop": 3.2,
+    "wallRise": 30.0,
+    "floorRise": 9.2,
+    "seatDepth": 0,
+    "auxiliary": {
+      "firstWall": [],
+      "cap": [],
+      "frame": [
+        {
+          "part": "face",
+          "matrix": [
+            1.0,
+            0.0,
+            -0.0,
+            0,
+            -0.0,
+            0.0,
+            -1.0,
+            0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0.0,
+            -5.3,
+            0.0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "parts": [
+    {
+      "id": "base",
+      "name": "庭院底板",
+      "code": "B01",
+      "group": "base",
+      "color": "#7f9e8f",
+      "stl": "base-cell.stl",
+      "size": [
+        40.0,
+        40.0,
+        8.4
+      ],
+      "volumeCm3": 5.605
+    },
+    {
+      "id": "wall",
+      "name": "垛口城墙",
+      "code": "W01",
+      "group": "wall",
+      "color": "#ebcfa3",
+      "stl": "wall.stl",
+      "size": [
+        38.36,
+        9.8,
+        35.2
+      ],
+      "volumeCm3": 7.887
+    },
+    {
+      "id": "window",
+      "name": "双窗城墙",
+      "code": "W02",
+      "group": "wall",
+      "color": "#f0ddba",
+      "stl": "window.stl",
+      "size": [
+        38.36,
+        10.25,
+        35.2
+      ],
+      "volumeCm3": 6.758
+    },
+    {
+      "id": "gate",
+      "name": "双拱门城墙",
+      "code": "W03",
+      "group": "wall",
+      "color": "#d9aa77",
+      "stl": "gate.stl",
+      "size": [
+        38.36,
+        10.25,
+        35.2
+      ],
+      "volumeCm3": 5.638
+    },
+    {
+      "id": "frame",
+      "name": "收口墙框",
+      "code": "W04",
+      "group": "wall",
+      "color": "#d8b184",
+      "stl": "frame.stl",
+      "size": [
+        38.36,
+        9.8,
+        35.2
+      ],
+      "volumeCm3": 5.456
+    },
+    {
+      "id": "floor",
+      "name": "塔楼层板",
+      "code": "F01",
+      "group": "cap",
+      "color": "#cca471",
+      "stl": "floor.stl",
+      "size": [
+        39.7,
+        39.7,
+        14.4
+      ],
+      "volumeCm3": 13.306
+    },
+    {
+      "id": "roof",
+      "name": "四坡塔顶",
+      "code": "R01",
+      "group": "cap",
+      "color": "#c2664c",
+      "stl": "roof.stl",
+      "size": [
+        39.7,
+        39.7,
+        33.9
+      ],
+      "volumeCm3": 27.273
+    },
+    {
+      "id": "face",
+      "name": "收口面板",
+      "code": "W05",
+      "group": "accessory",
+      "color": "#b3754e",
+      "stl": "face.stl",
+      "size": [
+        25.8,
+        16.4,
+        7.2
+      ],
+      "volumeCm3": 0.95
+    },
+    {
+      "id": "guard-sword",
+      "name": "持剑守卫",
+      "code": "G01",
+      "group": "figure",
+      "color": "#6489a0",
+      "stl": "guard-sword.stl",
+      "size": [
+        16.36,
+        9.9,
+        34.74
+      ],
+      "volumeCm3": 1.617
+    },
+    {
+      "id": "guard-shield",
+      "name": "持盾守卫",
+      "code": "G02",
+      "group": "figure",
+      "color": "#729181",
+      "stl": "guard-shield.stl",
+      "size": [
+        16.36,
+        9.9,
+        33.91
+      ],
+      "volumeCm3": 1.744
+    },
+    {
+      "id": "guard-rider",
+      "name": "骑马守卫",
+      "code": "G03",
+      "group": "figure",
+      "color": "#ba805e",
+      "stl": "guard-rider.stl",
+      "size": [
+        25.04,
+        9.9,
+        38.86
+      ],
+      "volumeCm3": 2.677
+    }
+  ]
+}

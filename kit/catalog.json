@@ -1,0 +1,231 @@
+{
+  "revision": "1-p48-g0.25",
+  "unit": "mm",
+  "layout": {
+    "pitch": 48,
+    "cells": [
+      {
+        "id": "A1",
+        "x": -48,
+        "y": -24.0
+      },
+      {
+        "id": "B1",
+        "x": 0,
+        "y": -24.0
+      },
+      {
+        "id": "C1",
+        "x": 48,
+        "y": -24.0
+      },
+      {
+        "id": "A2",
+        "x": -48,
+        "y": 24.0
+      },
+      {
+        "id": "B2",
+        "x": 0,
+        "y": 24.0
+      },
+      {
+        "id": "C2",
+        "x": 48,
+        "y": 24.0
+      }
+    ],
+    "edges": [
+      {
+        "id": "S",
+        "x": 0,
+        "y": -19.0,
+        "rz": 0
+      },
+      {
+        "id": "E",
+        "x": 19.0,
+        "y": 0,
+        "rz": 90
+      },
+      {
+        "id": "N",
+        "x": 0,
+        "y": 19.0,
+        "rz": 180
+      },
+      {
+        "id": "W",
+        "x": -19.0,
+        "y": 0,
+        "rz": 270
+      }
+    ],
+    "baseTop": 4.8,
+    "wallRise": 32.0,
+    "floorRise": 5.4,
+    "wallPins": [
+      [
+        -13.5,
+        0
+      ],
+      [
+        13.5,
+        0
+      ]
+    ],
+    "cellPins": [
+      [
+        -13.5,
+        -19.0
+      ],
+      [
+        13.5,
+        -19.0
+      ],
+      [
+        19.0,
+        -13.5
+      ],
+      [
+        19.0,
+        13.5
+      ],
+      [
+        13.5,
+        19.0
+      ],
+      [
+        -13.5,
+        19.0
+      ],
+      [
+        -19.0,
+        13.5
+      ],
+      [
+        -19.0,
+        -13.5
+      ]
+    ],
+    "pegHeight": 3.0,
+    "pegDiameter": 4.0,
+    "socketDepth": 3.4,
+    "radialClearance": 0.25
+  },
+  "parts": [
+    {
+      "id": "base",
+      "name": "庭院底板",
+      "code": "B01",
+      "group": "base",
+      "color": "#7f9e8f",
+      "stl": "base.stl",
+      "size": [
+        148.0,
+        100.0,
+        7.8
+      ],
+      "volumeCm3": 71.448
+    },
+    {
+      "id": "wall",
+      "name": "垛口城墙",
+      "code": "W01",
+      "group": "wall",
+      "color": "#ebcfa3",
+      "stl": "wall.stl",
+      "size": [
+        45.16,
+        7.6,
+        35.0
+      ],
+      "volumeCm3": 8.452
+    },
+    {
+      "id": "window",
+      "name": "双窗城墙",
+      "code": "W02",
+      "group": "wall",
+      "color": "#f0ddba",
+      "stl": "window.stl",
+      "size": [
+        45.16,
+        8.4,
+        35.0
+      ],
+      "volumeCm3": 7.642
+    },
+    {
+      "id": "gate",
+      "name": "拱门城墙",
+      "code": "W03",
+      "group": "wall",
+      "color": "#d9aa77",
+      "stl": "gate.stl",
+      "size": [
+        45.16,
+        8.4,
+        35.0
+      ],
+      "volumeCm3": 5.997
+    },
+    {
+      "id": "floor",
+      "name": "塔楼层板",
+      "code": "F01",
+      "group": "cap",
+      "color": "#cca471",
+      "stl": "floor.stl",
+      "size": [
+        45.9,
+        45.9,
+        8.4
+      ],
+      "volumeCm3": 11.011
+    },
+    {
+      "id": "roof",
+      "name": "四坡塔顶",
+      "code": "R01",
+      "group": "cap",
+      "color": "#c2664c",
+      "stl": "roof.stl",
+      "size": [
+        46.4,
+        46.4,
+        35.65
+      ],
+      "volumeCm3": 31.673
+    }
+  ],
+  "coupons": [
+    {
+      "id": "fit-pin",
+      "name": "双柱试片",
+      "stl": "fit-pin.stl"
+    },
+    {
+      "id": "fit-1",
+      "name": "1 刻痕 · 单边 0.15 mm",
+      "stl": "fit-1.stl",
+      "radialClearance": 0.15,
+      "notches": 1
+    },
+    {
+      "id": "fit-2",
+      "name": "2 刻痕 · 单边 0.25 mm",
+      "stl": "fit-2.stl",
+      "radialClearance": 0.25,
+      "notches": 2
+    },
+    {
+      "id": "fit-3",
+      "name": "3 刻痕 · 单边 0.35 mm",
+      "stl": "fit-3.stl",
+      "radialClearance": 0.35,
+      "notches": 3
+    }
+  ],
+  "fitSet": "fit-check.3mf"
+}

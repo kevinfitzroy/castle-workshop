@@ -1,0 +1,10 @@
+{
+  "name": "print-stack-castle-workshop",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.mjs --bundle --minify --legal-comments=eof --target=es2020 --outfile=workshop.js && node build-kit.mjs",
+    "test": "node --test src/rules.test.mjs"
+  },
+  "dependencies": {"three": "0.184.0"},
+  "devDependencies": {"esbuild": "0.27.7"}
+}

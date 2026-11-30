@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafaf5">
+  <title>方堡工坊 · 城堡拼装台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="kit-data.js"></script>
+  <script defer src="workshop.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span>方堡工坊</div>
+    <div class="top-actions">
+      <button id="help-open" class="plain-button"><i data-icon="book"></i><span>玩法</span></button>
+      <button id="bom-open" class="primary"><i data-icon="list"></i>打印清单<span class="count" id="total-count">–</span></button>
+    </div>
+  </div></header>
+  <main>
+    <div class="project-bar">
+      <div><label class="eyebrow" for="design-select">当前作品</label>
+        <div class="title-select"><h1><select id="design-select" aria-label="切换起始作品"><option value="gatehouse">双塔门庭</option><option value="guardWatch">城门换岗</option><option value="courtyard">城墙小院</option><option value="snapCell">单扣塔楼</option><option value="empty">空白底板</option></select></h1><i data-icon="chevron"></i></div>
+      </div>
+      <span class="save-state" id="save-state"><i data-icon="device"></i><span>本地工作台</span></span>
+    </div>
+    <div class="workspace">
+      <section class="stage-panel" aria-label="城堡搭建区">
+        <div class="board-bar">
+          <div><b>庭院底板</b><span id="board-size">3 × 2 格 · 120 × 80 mm</span></div>
+          <div><button class="outline-button" id="board-edit">调整底板</button><button class="text-button" id="board-download"><i data-icon="download"></i>整板 3MF</button></div>
+        </div>
+        <div class="viewport" id="viewport">
+          <div id="world" aria-label="可旋转的城堡模型"></div><div id="markers"></div>
+          <div id="plan" hidden></div>
+          <div class="stage-tools">
+            <div class="tool-switch">
+              <button id="build-mode" aria-pressed="true" title="搭建模式"><i data-icon="brick"></i>搭建</button>
+              <button id="erase-mode" aria-pressed="false" title="点击已安装的零件拆除"><i data-icon="erase"></i>拆除</button>
+            </div>
+            <div class="history-tools">
+              <button id="undo" class="icon-button" aria-label="撤销" title="撤销" disabled><i data-icon="undo"></i></button>
+              <button id="redo" class="icon-button" aria-label="重做" title="重做" disabled><i data-icon="redo"></i></button>
+            </div>
+          </div>
+          <div class="stage-bottom">
+            <div class="view-hint"><i data-icon="orbit"></i><span id="view-hint">拖动旋转 · 滚轮缩放</span></div>
+            <div class="camera-tools">
+              <button id="zoom-out" class="icon-button" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+              <button id="zoom-in" class="icon-button" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+              <button id="close-view" class="icon-button" aria-label="近看作品" title="近看作品"><i data-icon="cube"></i></button>
+              <button id="home-view" class="icon-button" aria-label="打印台全景" title="打印台全景"><i data-icon="frame"></i></button>
+            </div>
+          </div>
+          <p id="notice" class="notice" role="status" hidden></p>
+        </div>
+        <div class="bed-key"><span>实线 · P2S 打印面 256 × 256 mm</span><span>虚线 · 最大建造范围 240 × 240 mm</span></div>
+        <div class="stage-caption">
+          <div class="stage-label"><i data-icon="cube"></i><b id="scene-count">载入零件中</b><span class="caption-rule"></span><span id="scene-levels">装配视图</span></div>
+          <button id="position-open" class="text-button"><i data-icon="target"></i>按位置拼装</button>
+        </div>
+      </section>
+      <aside class="library">
+        <div class="library-head"><h2>零件盒</h2><span id="type-count">10 种</span></div>
+        <p class="subtle">选一件积木，点亮起的接口放上去。</p>
+        <div id="parts" class="part-grid"></div>
+        <p id="part-detail" class="part-detail" aria-live="polite"></p>
+      </aside>
+    </div>
+    <section class="calibration"><div class="cal-icon"><i data-icon="fit"></i></div>
+      <div class="cal-copy"><h2>单格塔楼与守卫</h2><p>塔楼一盘七件，守卫一盘三款，各可单独打印。两盘共用<a id="fit-download" href="joint-trials/snap-rect-fit.3mf" download>两道缺口试片</a>的接口。<a href="joint-trials/snap-rect-fit.png">查看接口剖面</a></p></div>
+      <div class="plate-downloads"><a class="outline-button" href="snap-kit/snap-tower-p2s.3mf" download><i data-icon="download"></i>单塔打印盘</a><a class="outline-button" href="snap-kit/guards-p2s.3mf" download><i data-icon="download"></i>守卫三件打印盘</a></div>
+    </section>
+  </main>
+  <dialog id="board-dialog" aria-labelledby="board-heading" class="small-dialog">
+    <div class="dialog-head"><h2 id="board-heading">调整庭院底板</h2><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <p class="small-note">每格对应一块 40 × 40 mm 塔楼层板。横向与纵向可各选 1–6 格。</p>
+    <div class="board-fields"><label class="field">横向格数<select id="board-cols"></select></label><label class="field">纵向格数<select id="board-rows"></select></label></div>
+    <div class="board-preview" aria-hidden="true"><div id="board-footprint"></div></div>
+    <p id="board-measure" class="board-measure" aria-live="polite"></p>
+    <p id="board-impact" class="small-note" role="status"></p>
+    <button id="board-apply" class="primary full">应用尺寸</button>
+  </dialog>
+  <dialog id="bom-dialog" aria-labelledby="bom-heading">
+    <div class="dialog-head"><div><p class="eyebrow" id="bom-project">当前作品</p><h2 id="bom-heading">打印清单</h2></div><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <p class="intro" id="bom-summary"></p>
+    <div class="table-scroll"><table><thead><tr><th scope="col">零件</th><th scope="col">需要</th><th scope="col">已有</th><th scope="col">补打</th><th scope="col">模型</th></tr></thead><tbody id="bom-rows"></tbody></table></div>
+    <p class="small-note">底板按长宽单独计库存，整块输出为一份 3MF。标准件提供 STL，件数见清单。</p>
+    <div class="dialog-actions"><button id="csv-download" class="outline-button"><i data-icon="list"></i>导出 CSV</button><button id="pack-download" class="primary"><i data-icon="download"></i>下载作品打印包</button></div>
+  </dialog>
+  <dialog id="position-dialog" aria-labelledby="position-heading" class="small-dialog">
+    <div class="dialog-head"><h2 id="position-heading">按位置拼装</h2><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <label class="field">操作<select id="position-part"></select></label>
+    <label class="field">可用位置<select id="position-site"></select></label>
+    <p class="small-note" id="position-note"></p>
+    <button class="primary full" id="position-apply">放上去</button>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-heading" class="small-dialog">
+    <div class="dialog-head"><h2 id="help-heading">怎么玩</h2><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <ol class="help-list">
+      <li><b>选一块墙</b><p>点选零件再点接口，也可以把零件从盒子里拖到亮点上。墙会自动转向。</p></li>
+      <li><b>给塔楼封顶</b><p>同一格的四面墙装齐后，可以放塔顶，或放楼板继续往上搭。每格最多搭三层。</p></li>
+      <li><b>让守卫换岗</b><p>选一名守卫，点底板、楼板或敞开墙头的卡点。「城门换岗」里可以看到三种站法。</p></li>
+      <li><b>把作品带到桌上</b><p>在「调整底板」选择长宽。「整板 3MF」可单独打印底板，打印清单可下载整座。墙脚向下压合，封顶时按住带浅凹的一边，收口面板从外侧扣入。</p></li>
+    </ol>
+    <div class="help-foot"><span>从打印包恢复设计</span><label class="outline-button" for="import-design"><i data-icon="folder"></i>读入作品</label><input id="import-design" type="file" accept="application/json,.json" class="sr-only"></div>
+    <p id="import-note" class="small-note" role="status"></p>
+  </dialog>
+  <noscript>请开启 JavaScript 以使用城堡拼装台。</noscript>
+</body></html>
