@@ -1,0 +1,35 @@
+<section class="stage-panel" aria-label="城堡搭建区">
+  <div class="board-bar">
+    <div><b>庭院底板</b><span id="board-size">3 × 2 格 · 120 × 80 mm</span></div>
+    <div><button class="outline-button" id="board-edit">调整底板</button><button class="text-button" id="board-download"><i data-icon="download"></i>整板 3MF</button></div>
+  </div>
+  <div class="viewport" id="viewport">
+    <div id="world" aria-label="可旋转的城堡模型"></div><div id="markers"></div>
+    <div id="plan" hidden></div>
+    <div class="stage-tools">
+      <div class="tool-switch">
+        <button id="build-mode" aria-pressed="true" title="搭建模式"><i data-icon="brick"></i>搭建</button>
+        <button id="erase-mode" aria-pressed="false" title="点击已安装的零件拆除"><i data-icon="erase"></i>拆除</button>
+      </div>
+      <div class="history-tools">
+        <button id="undo" class="icon-button" aria-label="撤销" title="撤销" disabled><i data-icon="undo"></i></button>
+        <button id="redo" class="icon-button" aria-label="重做" title="重做" disabled><i data-icon="redo"></i></button>
+      </div>
+    </div>
+    <div class="stage-bottom">
+      <div class="view-hint"><i data-icon="orbit"></i><span id="view-hint">拖动旋转 · 滚轮缩放</span></div>
+      <div class="camera-tools">
+        <button id="zoom-out" class="icon-button" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+        <button id="zoom-in" class="icon-button" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+        <button id="close-view" class="icon-button" aria-label="近看作品" title="近看作品"><i data-icon="cube"></i></button>
+        <button id="home-view" class="icon-button" aria-label="打印台全景" title="打印台全景"><i data-icon="frame"></i></button>
+      </div>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </div>
+  <div class="bed-key"><span>实线 · P2S 打印面 256 × 256 mm</span><span>虚线 · 最大建造范围 240 × 240 mm</span></div>
+  <div class="stage-caption">
+    <div class="stage-label"><i data-icon="cube"></i><b id="scene-count">载入零件中</b><span class="caption-rule"></span><span id="scene-levels">装配视图</span></div>
+    <button id="position-open" class="text-button"><i data-icon="target"></i>按位置拼装</button>
+  </div>
+</section>

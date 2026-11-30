@@ -1,0 +1,9 @@
+<dialog id="board-dialog" aria-labelledby="board-heading" class="small-dialog">
+  <div class="dialog-head"><h2 id="board-heading">调整庭院底板</h2><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p class="small-note">每格对应一块 40 × 40 mm 塔楼层板。横向与纵向可各选 1–6 格。</p>
+  <div class="board-fields"><label class="field">横向格数<select id="board-cols"></select></label><label class="field">纵向格数<select id="board-rows"></select></label></div>
+  <div class="board-preview" aria-hidden="true"><div id="board-footprint"></div></div>
+  <p id="board-measure" class="board-measure" aria-live="polite"></p>
+  <p id="board-impact" class="small-note" role="status"></p>
+  <button id="board-apply" class="primary full">应用尺寸</button>
+</dialog>

@@ -1,47 +1,34 @@
-import { bill, copy, csv, insert, keyOf, partAt, placed, removalIssue, remove, sites, slotLabel, validDesign } from "./rules.mjs";
-import { FORMAT, courtyardFile, designName, printPackage, unpackFile } from "./print.mjs";
-import { baseName, boardLimits, catalogForBoard, outsideCells, stockKey, validBoard } from "./board.mjs";
+import { bill, copy, insert, keyOf, partAt, placed, removalIssue, remove, sites, slotLabel } from "./rules.mjs";
+import { FORMAT, designName } from "./print.mjs";
+import { catalogForBoard } from "./board.mjs";
 import { CastleView } from "./scene.mjs";
 import { drawIcons } from "./icons.mjs";
+import { readSession, restoreDesign, storageKey } from "./session.mjs";
+import { bindBoardDialog } from "./ui/board-dialog.mjs";
+import { bindPrintDialog } from "./ui/print-dialog.mjs";
+import { buildLibrary } from "./ui/library.mjs";
+import { $, bindDialogClosing } from "./ui/dom.mjs";
 
 const kit = window.CASTLE_KIT;
-const $ = id => document.getElementById(id);
 const source = kit.catalog;
 let catalog = catalogForBoard(source, source.layout.defaultBoard);
 let parts = new Map(catalog.parts.map(part => [part.id, part]));
 const buildParts = source.parts.filter(part => part.group !== "accessory");
-const storeKey = "print-stack.castle." + catalog.revision;
+const storeKey = storageKey(catalog.revision);
 const levels = ["一层", "二层", "三层", "顶层平台"];
 const label = p => p.slot === "base" ? "底板" : p.cell + " · " + levels[p.level] + " · " + slotLabel(p.slot);
-const qty = n => Number.isFinite(n) ? Math.max(0, Math.min(999, Math.trunc(n))) : 0;
 const preset = example => ({ example, board: copy(kit.examples[example].board), cells: copy(kit.examples[example].cells) });
 const stock = {};
 let design = preset("gatehouse"), selected = null, mode = "build", view = null;
 let undoStack = [], redoStack = [], noticeTimer;
 
-function restore(doc) {
-  if (doc?.format !== FORMAT) return null;
-  const legacy = source.legacyDesignRevisions.includes(doc.revision);
-  if (!legacy && doc.revision !== source.revision) return null;
-  const example = legacy && doc.example === "wedgeCell" ? "snapCell" : doc.example;
-  const board = legacy ? source.layout.defaultBoard : doc.board;
-  if (!Object.hasOwn(kit.examples, example) || !validBoard(source.layout, board)
-    || !validDesign(catalogForBoard(source, board), doc.cells)) return null;
-  return { example, board: {cols:board.cols, rows:board.rows}, cells: doc.cells };
-}
-
 try {
-  for (const revision of [source.revision, ...source.legacyDesignRevisions]) {
-    const saved = JSON.parse(localStorage.getItem("print-stack.castle."+revision));
-    const loaded = restore(saved);
-    if (!loaded) continue;
-    design = loaded;
-    if (saved.revision === source.revision) for (const [key,n] of Object.entries(saved.stock ?? {})) {
-      if (parts.has(key) || /^B01-[1-6]x[1-6]\.3mf$/.test(key)) stock[key] = qty(Number(n));
-    }
-    break;
+  const saved = readSession(kit, localStorage);
+  if (saved) {
+    design = saved.design;
+    Object.assign(stock, saved.stock);
   }
-} catch { /* A fresh session works when browser storage is unavailable. */ }
+} catch { /* The workshop also works when browser storage is unavailable. */ }
 
 function persist() {
   const status = $("save-state").querySelector("span");
@@ -197,29 +184,6 @@ function refresh(resetView = false) {
   refreshTools();
 }
 
-function makeParts() {
-  for (const part of buildParts) {
-    const button = document.createElement("button");
-    button.className = "part"; button.dataset.part = part.id;
-    button.draggable = part.group !== "base";
-    button.ariaLabel = part.name;
-    const code = document.createElement("span"); code.className = "part-id"; code.textContent = part.code;
-    const img = document.createElement("img"); img.alt = ""; img.src = "previews/" + part.id + ".png";
-    const line = document.createElement("span"); line.className = "part-line";
-    const count = document.createElement("span"); count.className = "part-quantity";
-    line.append(document.createTextNode(part.name), count); button.append(code, img, line);
-    button.onclick = () => selection(part.id);
-    button.ondragstart = e => {
-      selection(part.id);
-      e.dataTransfer.setData("text/plain", part.id);
-      e.dataTransfer.effectAllowed = "copy";
-    };
-    button.ondragend = () => view?.preview(null);
-    $("parts").append(button);
-  }
-  $("type-count").textContent = buildParts.length + " 种";
-}
-
 function openPositions() {
   if (!selected || selected === "base") {
     if (mode === "build") selection("wall");
@@ -244,91 +208,12 @@ function fillLocations() {
     erasing ? "只剩底板，可以重新开始搭建。" : emptyReason(selected);
 }
 
-function download(file, data, type) {
-  const url = URL.createObjectURL(new Blob([data], { type }));
-  const link = document.createElement("a");
-  link.href = url; link.download = file; document.body.append(link);
-  link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 15000);
-}
-
-const boardValues = () => ({cols:Number($("board-cols").value),rows:Number($("board-rows").value)});
-function updateBoardPreview() {
-  const board=boardValues(), next=catalogForBoard(source,board), [w,h]=next.parts[0].size;
-  const [bx,by]=source.layout.bed, outline=$("board-footprint");
-  outline.style.width=100*w/bx+"%"; outline.style.height=100*h/by+"%";
-  outline.style.backgroundSize=100/board.cols+"% "+100/board.rows+"%";
-  $("board-measure").textContent=w+" × "+h+" mm · 左右各留 "+(bx-w)/2+" mm，上下各留 "+(by-h)/2+" mm";
-  const outside=outsideCells(next,design.cells);
-  $("board-impact").textContent=outside.length ? "将移出 "+outside.join("、")+" 的搭建内容。应用后可撤销。" : "格位从 A1 起保留，整块底板居中打印。";
-  $("board-apply").textContent=outside.length ? "缩小并移出 "+outside.length+" 格" : "应用尺寸";
-}
-function openBoard() {
-  $("board-cols").value=design.board.cols; $("board-rows").value=design.board.rows;
-  updateBoardPreview();
-  $("board-dialog").showModal();
-}
-const [maxCols,maxRows]=boardLimits(source.layout);
-for (const [id,max] of [["board-cols",maxCols],["board-rows",maxRows]]) {
-  for (let i=1;i<=max;i++) $(id).append(new Option(i+" 格",i));
-  $(id).onchange=updateBoardPreview;
-}
-$("board-edit").onclick=openBoard;
-$("board-apply").onclick=() => {
-  const board=boardValues();
-  if (validBoard(source.layout,board) && (board.cols!==design.board.cols || board.rows!==design.board.rows)) {
-    const cells=copy(design.cells);
-    for (const id of outsideCells(catalogForBoard(source,board),cells)) delete cells[id];
-    commit({...design, board, cells},true);
-  }
-  $("board-dialog").close();
-};
-function downloadBase() {
-  download(baseName(design.board)+".3mf",courtyardFile(kit,design.board),"model/3mf");
-}
-$("board-download").onclick=downloadBase;
-
-function bomSummary(rows) {
-  const total = rows.reduce((n, r) => n + r.need, 0);
-  const missing = rows.reduce((n, r) => n + r.missing, 0);
-  $("bom-summary").textContent = "共需 " + rows.filter(r => r.need).length + " 种、" + total + " 件，" + (missing ? "按当前库存还需补打 " + missing + " 件。" : "当前库存已备齐。");
-}
-
-function openBill() {
-  $("bom-project").textContent = designName(kit, design);
-  const rows = bill(catalog, design.cells, stock);
-  bomSummary(rows);
-  const body = $("bom-rows");
-  body.replaceChildren();
-  for (const { part, need, have, missing } of rows) {
-    const tr = body.insertRow(), name = tr.insertCell();
-    const dot = document.createElement("span"); dot.className = "dot"; dot.style.backgroundColor = part.color;
-    const code = document.createElement("small"); code.textContent = part.code;
-    name.append(dot, document.createTextNode(part.name), code);
-    tr.insertCell().textContent = need;
-    const input = document.createElement("input");
-    input.type = "number"; input.inputMode = "numeric"; input.min = 0; input.max = 999; input.value = have;
-    input.ariaLabel = part.name + "已有数量";
-    tr.insertCell().append(input);
-    const deficit = tr.insertCell(); deficit.className = "shortage"; deficit.textContent = missing;
-    input.oninput = () => {
-      const key = stockKey(part);
-      stock[key] = qty(input.valueAsNumber);
-      deficit.textContent = Math.max(0, need - stock[key]);
-      bomSummary(bill(catalog, design.cells, stock));
-      persist();
-    };
-    input.onchange = () => { input.value = stock[stockKey(part)] ?? 0; };
-    const file = document.createElement("button"); file.textContent = part.id==="base" ? "3MF" : "STL";
-    file.ariaLabel = "下载" + part.name + " " + file.textContent;
-    file.onclick = part.id==="base" ? downloadBase : () => download(part.stl, unpackFile(kit, part.stl), "application/octet-stream");
-    tr.insertCell().append(file);
-  }
-  $("bom-dialog").showModal();
-}
-
+const getDesign = () => design;
+const openBoard = bindBoardDialog(kit, getDesign, commit);
+bindPrintDialog(kit, getDesign, () => catalog, stock, persist);
+bindDialogClosing();
 drawIcons();
-makeParts();
+buildLibrary(buildParts, selection, () => view?.preview(null));
 try {
   view = new CastleView($("world"), $("markers"), kit, choosePiece, installAt, p => "安装 · " + label(p));
 } catch (error) {
@@ -349,6 +234,9 @@ $("position-apply").onclick = () => {
 $("position-open").onclick = openPositions;
 $("build-mode").onclick = () => setMode("build");
 $("erase-mode").onclick = () => setMode("erase");
+for (const [key, example] of Object.entries(kit.examples)) {
+  $("design-select").append(new Option(example.name, key));
+}
 $("design-select").append(new Option("重新搭建当前作品", "reset"));
 $("design-select").onchange = e => {
   const next = e.target.value === "reset" ? design.example : e.target.value;
@@ -362,26 +250,14 @@ $("zoom-out").onclick = () => view?.zoom(1 / 1.2);
 $("home-view").onclick = () => view?.home();
 $("close-view").onclick = () => view?.home(true,false);
 $("help-open").onclick = () => $("help-dialog").showModal();
-$("bom-open").onclick = openBill;
-$("csv-download").onclick = () => download(designName(kit, design) + "-BOM.csv", csv(catalog, bill(catalog, design.cells, stock)), "text/csv;charset=utf-8");
-$("pack-download").onclick = () => download(designName(kit, design) + "-打印包.zip", printPackage(kit, design, stock), "application/zip");
 $("fit-download").href = catalog.fitUrl;
-for (const dialog of document.querySelectorAll("dialog")) {
-  dialog.querySelector(".close").onclick = () => dialog.close();
-  dialog.addEventListener("click", e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  });
-}
-
 $("import-design").onchange = async e => {
   const file = e.target.files[0];
   if (!file) return;
   try {
     if (file.size > 65536) throw new Error("size");
     const doc = JSON.parse(await file.text());
-    const loaded=restore(doc);
+    const loaded = restoreDesign(kit, doc);
     if (!loaded) throw new Error("design");
     setMode("build");
     commit(loaded, true);

@@ -1,0 +1,7 @@
+<dialog id="bom-dialog" aria-labelledby="bom-heading">
+  <div class="dialog-head"><div><p class="eyebrow" id="bom-project">当前作品</p><h2 id="bom-heading">打印清单</h2></div><button class="close icon-button" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p class="intro" id="bom-summary"></p>
+  <div class="table-scroll"><table><thead><tr><th scope="col">零件</th><th scope="col">需要</th><th scope="col">已有</th><th scope="col">补打</th><th scope="col">模型</th></tr></thead><tbody id="bom-rows"></tbody></table></div>
+  <p class="small-note">底板按长宽单独计库存，整块输出为一份 3MF。标准件提供 STL，件数见清单。</p>
+  <div class="dialog-actions"><button id="csv-download" class="outline-button"><i data-icon="list"></i>导出 CSV</button><button id="pack-download" class="primary"><i data-icon="download"></i>下载作品打印包</button></div>
+</dialog>

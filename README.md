@@ -1,12 +1,12 @@
 # 方堡工坊
 
-用浏览器打开拼装台就能旋转和改搭「双塔门庭」。在「调整底板」分别选横向和纵向格数，再点「整板 3MF」，即可下载当前尺寸的庭院底板。预览、修改尺寸、保存和打包都可在本地离线完成。[打开拼装台](index.html)
+用浏览器打开拼装台就能旋转和改搭「双塔门庭」。在「调整底板」分别选横向和纵向格数，再点「整板 3MF」，即可下载当前尺寸的庭院底板。预览、修改尺寸、保存和打包都可在本地离线完成。[打开在线拼装台](https://kevinfitzroy.github.io/castle-workshop/)
 
 舞台实线标出拓竹 P2S 的 256 × 256 mm 打印面，虚线标出 240 × 240 mm 的整格建造范围。标准节距为 40 mm，层板实体宽 39.7 mm，供相邻层板并排。横纵分别支持 1–6 格，共 36 种矩形。底板居中，最大尺寸四边各余 8 mm。扩建保留已有格位。缩小时会显示受影响的格号，操作可以撤销。[拓竹 P2S 规格](https://blog.bambulab.com/the-icon-redefined-meet-the-p2s-a-completely-reengineered-version-of-the-ultra-productive-p1-series/)
 
 选一面墙，点亮起的接口或拖到接口上。每面墙用一个中央扣固定墙脚。四壁齐备后可装层板或坡顶，带浅凹记号的一边扣紧，另外三边承托定位。拆盖时先轻掀记号边，再向上提。收口墙框先装，封顶后仍可从正面按入收口面板。[单格塔楼七件同盘](snap-kit/snap-tower-p2s.3mf) · [打印件目录](snap-kit/catalog.json)
 
-默认「双塔门庭」为 3 × 2 格，共 22 件。打印包包含一体底板 3MF、所用标准件 STL、用量和库存 CSV、逐层装配说明以及包含底板尺寸的 design.json。更换底板尺寸会独立计算底板库存。旧 48 mm 作品可按原格号导入，使用这版几何重新输出。[整座城堡打印包](gatehouse-print.zip) · [120 × 80 mm 整板](snap-kit/B01-3x2.3mf) · [装配预览](previews/gatehouse.png)
+默认「双塔门庭」为 3 × 2 格，共 22 件。打印包包含一体底板 3MF、所用标准件 STL、用量和库存 CSV、逐层装配说明以及包含底板尺寸的 design.json。更换底板尺寸会独立计算底板库存。旧 48 mm 作品可按原格号导入，使用这版几何重新输出。[整座城堡打印包](https://kevinfitzroy.github.io/castle-workshop/gatehouse-print.zip) · [120 × 80 mm 整板](https://kevinfitzroy.github.io/castle-workshop/snap-kit/B01-3x2.3mf) · [装配预览](previews/gatehouse.png)
 
 「城门换岗」用了三种标准守卫。G01 持剑站在墙头，G02 持盾站在楼板，G03 骑马守在庭院。三款都能换到任一空闲的朝上卡点。整件直立打印，底座开孔朝下，捏住底座即可换岗。P2S 使用 PLA Basic、0.4 mm 喷嘴、0.20 mm 标准层高，三件同盘无支撑切片估算 32 分 19 秒、5.73 g。单款 STL 可从拼装台的打印清单下载。[守卫打印盘](snap-kit/guards-p2s.3mf) · [守卫合影](previews/guards.png) · [城门换岗装配图](previews/guard-watch.png)
 
@@ -57,15 +57,32 @@ Bambu Studio 2.7.0.55 按示例数量、同款同色各一盘生成了六盘 G-c
 
 另有两组独立接口试件。[封顶收口墙](cad/closing-wall-hld.md)用后装的 T 形横闩验证最后一面墙的装配路径。[敞口墙槽](cad/open-seat-hld.md)用斜面承托普通墙，便于对比手感。
 
-## 修改与复核
+## 开发与发布
 
-从仓库根目录运行。默认 Python 环境已安装 build123d 和 trimesh。
+从仓库根目录使用 Node.js 22。构建后可直接用浏览器打开本地的 `index.html`。部署用的完整站点位于 `dist/`。
 
 ```sh
-python -m cad.snap_castle --check
 npm ci
 npm run build
 npm test
 ```
 
-修改城堡 CAD 后先运行上述 Python 模块并去掉 `--check`，再在 `castle/` 执行 `npm run build` 更新离线模型与示例打印包。[Blender 预览生成器](../projects/castle_preview.py)
+| 要修改的内容 | 源文件 |
+| --- | --- |
+| 页面布局、舞台、零件盒及对话框 | [HTML 模板](src/views/) |
+| 按钮交互、库存和底板设置 | [交互组件](src/ui/) 与 [应用入口](src/app.mjs) |
+| 三维显示与可用安装位置 | [场景](src/scene.mjs) 与 [拼装规则](src/rules.mjs) |
+| 导入已有作品、读取本地存档 | [存档格式兼容](src/session.mjs) |
+| 起始作品、打印清单与整板导出 | [示例](examples.json)、[打印包](src/print.mjs)、[底板](src/base-print.mjs) |
+| 标准接口、建筑与守卫几何 | [CAD 源码及设计记录](cad/) |
+
+推送到 `main` 会运行构建和测试，并上传网站构建产物。仓库在 Settings → Pages 启用 **GitHub Actions** 后，通过测试的主分支会自动上线。拉取请求会运行同样的构建与测试。也可以在 Actions 页面选中工作流，点击 **Run workflow** 手动发布。[GitHub Actions](https://github.com/kevinfitzroy/castle-workshop/actions/workflows/pages.yml)
+
+网站构建使用仓库中的可打印模型。要修改几何，在 Python 3.12 虚拟环境中安装 CAD 依赖，然后核对模型。
+
+```sh
+python -m pip install -r cad/requirements.txt
+python -m cad.snap_castle --check
+```
+
+修改 CAD 后，运行 `python -m cad.snap_castle` 重新生成标准件，再运行 `npm run build` 更新拼装台。零件缩略图与装配图取自实际 STL。[Blender 预览生成器](scripts/render_previews.py)

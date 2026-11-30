@@ -108,7 +108,7 @@ python -m cad --check
 python -m cad --clearance 0.35 --out out/castle-fit-035
 ```
 
-运行 `python -m cad` 会重新生成双柱版的 `castle/kit/`。可调整 `--pitch`（46～56 mm）和 `--clearance`（0.12～0.40 mm）。打印时所有配合件使用同一比例。
+运行 `python -m cad` 会重新生成双柱版的 `kit/`。可调整 `--pitch`（46～56 mm）和 `--clearance`（0.12～0.40 mm）。打印时所有配合件使用同一比例。
 
 生成器逐件核对 CAD、STL 的实体数量、闭合性、体积、外廓和落床方向。它测量孔柱的直径和深度，并用 CAD 实体检查首层、转角、邻格、上层与两种盖件的就位和插入路径。插偏 1.2 mm 的样例必须出现正体积干涉，才算通过。
 

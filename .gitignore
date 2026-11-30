@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 /kit-data.js
+/index.html
 /workshop.js
 /gatehouse-print.zip
 /snap-kit/B01-*.3mf
